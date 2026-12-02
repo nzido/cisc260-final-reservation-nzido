@@ -58,7 +58,7 @@
   <text x="1025" y="623" font-family="Arial" font-size="16">screening_id  FK</text>
   <text x="1025" y="649" font-family="Arial" font-size="16">slot_id  FK</text>
   <text x="1025" y="675" font-family="Arial" font-size="16">booked_by</text>
-  <text x="715" y="748" text-anchor="middle" font-family="Arial" font-size="14">PK = primary key     •     FK = foreign key</text>
+  <text x="715" y="748" text-anchor="middle" font-family="Arial" font-size="14">PK = primary key     |     FK = foreign key</text>
   <text x="435" y="182" text-anchor="middle" font-family="Arial" font-size="14">1</text>
   <text x="514" y="182" text-anchor="middle" font-family="Arial" font-size="14">0..*</text>
   <text x="900" y="182" text-anchor="middle" font-family="Arial" font-size="14">1</text>

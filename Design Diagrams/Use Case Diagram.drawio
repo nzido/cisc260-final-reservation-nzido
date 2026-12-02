@@ -11,13 +11,13 @@
         <mxCell id="system-title" value="VITA appointment reservation system" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;align=center;" vertex="1" parent="1">
           <mxGeometry x="242" y="40" width="506" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="client" value="«actor»&#10;Client" style="rounded=0;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="client" value="Client" style="rounded=0;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry x="26.0" y="204.0" width="136" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="staff" value="«actor»&#10;Staff" style="rounded=0;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="staff" value="Staff" style="rounded=0;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry x="829.0" y="194.0" width="142" height="52" as="geometry" />
         </mxCell>
-        <mxCell id="partner" value="«actor»&#10;Scheduling partner" style="rounded=0;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="partner" value="Scheduling partner" style="rounded=0;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry x="818.0" y="329.0" width="164" height="52" as="geometry" />
         </mxCell>
         <mxCell id="available" value="View available slots" style="ellipse;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
@@ -56,7 +56,7 @@
         <mxCell id="edge6" value="" style="edgeStyle=none;strokeColor=#333333;fontFamily=Arial;fontSize=13;endArrow=none;" source="partner" target="book" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge7" value="«include»" style="edgeStyle=none;strokeColor=#333333;fontFamily=Arial;fontSize=13;dashed=1;endArrow=open;endFill=0;" source="book" target="limit" edge="1" parent="1">
+        <mxCell id="edge7" value="include" style="edgeStyle=none;strokeColor=#333333;fontFamily=Arial;fontSize=13;dashed=1;endArrow=open;endFill=0;" source="book" target="limit" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="37" y="0" as="offset" />
           </mxGeometry>

@@ -12,16 +12,13 @@
   <line x1="818.0" y1="355.0" x2="520.0" y2="355.0" stroke="#333" />
   <line x1="412.0" y1="382.0" x2="412.0" y2="439.0" stroke="#333" stroke-dasharray="5 4" />
   <path d="M 407.0 431.0 L 412.0 439.0 L 417.0 431.0" fill="none" stroke="#333" />
-  <text x="449" y="415" font-size="13" text-anchor="middle" font-family="Arial, sans-serif">«include»</text>
+  <text x="449" y="415" font-size="13" text-anchor="middle" font-family="Arial, sans-serif">include</text>
   <rect x="26.0" y="204.0" width="136" height="52" fill="white" stroke="#333" />
-  <text x="94" y="226" font-size="13" text-anchor="middle" font-family="Arial, sans-serif">«actor»</text>
-  <text x="94" y="245" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Client</text>
+  <text x="94" y="235.0" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Client</text>
   <rect x="829.0" y="194.0" width="142" height="52" fill="white" stroke="#333" />
-  <text x="900" y="216" font-size="13" text-anchor="middle" font-family="Arial, sans-serif">«actor»</text>
-  <text x="900" y="235" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Staff</text>
+  <text x="900" y="225.0" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Staff</text>
   <rect x="818.0" y="329.0" width="164" height="52" fill="white" stroke="#333" />
-  <text x="900" y="351" font-size="13" text-anchor="middle" font-family="Arial, sans-serif">«actor»</text>
-  <text x="900" y="370" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Scheduling partner</text>
+  <text x="900" y="360.0" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Scheduling partner</text>
   <ellipse cx="412" cy="127" rx="108.0" ry="27.0" fill="white" stroke="#333" />
   <text x="412" y="132" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">View available slots</text>
   <ellipse cx="412" cy="231" rx="108.0" ry="27.0" fill="white" stroke="#333" />

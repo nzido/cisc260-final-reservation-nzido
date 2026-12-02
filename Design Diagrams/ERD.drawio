@@ -68,7 +68,7 @@
         <mxCell id="appointment" value="&lt;b&gt;APPOINTMENT&lt;/b&gt;&lt;hr/&gt;appointment_id  PK&lt;br/&gt;household_id  FK UNIQUE&lt;br/&gt;client_id  FK&lt;br/&gt;screening_id  FK&lt;br/&gt;slot_id  FK&lt;br/&gt;booked_by" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="1005" y="475" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="legend" value="PK = primary key     •     FK = foreign key" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="legend" value="PK = primary key     |     FK = foreign key" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="220" y="722" width="1050" height="30" as="geometry" />
         </mxCell>
         <mxCell id="mult0a" value="1" style="text;align=center;strokeColor=none;fillColor=#ffffff;fontFamily=Arial;fontSize=14;" vertex="1" parent="1">
