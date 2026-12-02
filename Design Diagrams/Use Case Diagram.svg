@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="550" viewBox="0 0 1000 550" role="img" aria-label="VITA reservation use cases">
+  <rect width="1000" height="550" fill="white" />
+  <rect x="195" y="25" width="600" height="500" fill="white" stroke="#333" />
+  <text x="495" y="63" font-size="18" text-anchor="middle" font-family="Arial, sans-serif">VITA appointment reservation system</text>
+  <line x1="162.0" y1="207.975" x2="346.011" y2="148.374" stroke="#333" />
+  <line x1="162.0" y1="230.214" x2="304.009" y2="230.66" stroke="#333" />
+  <line x1="160.144" y1="256.0" x2="354.041" y2="332.217" stroke="#333" />
+  <line x1="829.0" y1="221.6" x2="519.564" y2="228.575" stroke="#333" />
+  <line x1="829.0" y1="239.641" x2="484.412" y2="334.968" stroke="#333" />
+  <line x1="832.065" y1="194.0" x2="715.558" y2="149.411" stroke="#333" />
+  <line x1="818.0" y1="355.0" x2="520.0" y2="355.0" stroke="#333" />
+  <line x1="412.0" y1="382.0" x2="412.0" y2="439.0" stroke="#333" stroke-dasharray="5 4" />
+  <path d="M 407.0 431.0 L 412.0 439.0 L 417.0 431.0" fill="none" stroke="#333" />
+  <text x="449" y="415" font-size="13" text-anchor="middle" font-family="Arial, sans-serif">include</text>
+  <rect x="26.0" y="204.0" width="136" height="52" fill="white" stroke="#333" />
+  <text x="94" y="235.0" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Client</text>
+  <rect x="829.0" y="194.0" width="142" height="52" fill="white" stroke="#333" />
+  <text x="900" y="225.0" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Staff</text>
+  <rect x="818.0" y="329.0" width="164" height="52" fill="white" stroke="#333" />
+  <text x="900" y="360.0" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Scheduling partner</text>
+  <ellipse cx="412" cy="127" rx="108.0" ry="27.0" fill="white" stroke="#333" />
+  <text x="412" y="132" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">View available slots</text>
+  <ellipse cx="412" cy="231" rx="108.0" ry="27.0" fill="white" stroke="#333" />
+  <text x="412" y="236" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Complete screening</text>
+  <ellipse cx="412" cy="355" rx="108.0" ry="27.0" fill="white" stroke="#333" />
+  <text x="412" y="360" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Book appointment</text>
+  <ellipse cx="412" cy="466" rx="108.0" ry="27.0" fill="white" stroke="#333" />
+  <text x="412" y="471" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">Check household limit</text>
+  <ellipse cx="657" cy="127" rx="105.0" ry="27.0" fill="white" stroke="#333" />
+  <text x="657" y="132" font-size="15" text-anchor="middle" font-family="Arial, sans-serif">View shared schedule</text>
+</svg>
