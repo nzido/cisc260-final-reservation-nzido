@@ -1,62 +1,49 @@
-# VITA Reservation System Requirements
+# vita reservation requirements
 
-## Functional Requirements
+## works now
 
-FR-01: The system shall ask screening questions before booking.
-FR-02: The system shall only allow clients who pass screening to book.
-FR-03: The system shall show available dates, times, and locations.
+- `GET /slots` returns one hardcoded example: hartwick campus, 2027-02-01, 6-7pm.
+- it does not check availability, screen clients, save bookings, or use sqlite.
+- the individual requirement is unassigned until i confirm it.
 
-| id | what else the system needs to do |
-| --- | --- |
-| FR-04 | collect the client's full name, phone number and zip code for a reservation. |
-| FR-05 | let a scheduling partner enter a booking for a client using the same process. |
-| FR-06 | check the remaining space before recording an appointment. |
-| FR-07 | check whether the household already has an appointment anywhere in the program. |
-| FR-08 | use a common schedule for bookings made through the different channels. |
+## planned features
 
-## how to check the functional requirements
+these features are in the design only. none of the checks below are implemented yet.
+sources refer to sections of the course vita project brief.
 
-the status column describes the current diagrams. the running starter only demonstrates that fastapi responds.
+- FR-01: ask screening questions before booking. check: show the questions when booking starts. source: ordinary reservation process, step 1.
+- FR-02: only let clients who pass screening book. check: block selection if the result is missing or failed. source: ordinary reservation process, step 2.
+- FR-03: show available sites, dates, and times. check: show open blocks and prevent full blocks from being selected. source: ordinary reservation process, step 3.
+- FR-04: collect the client's full name, phone number, and zip code. check: reject a booking if any required field is missing. source: screening and client information.
+- FR-05: let a scheduling partner book for a client using the same process. check: apply the same screening, household, and capacity rules as the hartwick phone line. source: ordinary reservation process, partner paragraph.
+- FR-06: check space before saving a booking. check: allow an eighth appointment and reject a ninth. source: service locations and recurring schedules.
+- FR-07: check for an existing household appointment across all sites. check: reject a second booking at another site and keep the first. source: household appointment rule.
+- FR-08: use one shared schedule for all booking channels. check: when a partner takes the last spot, other channels show the block as full. source: problem statement and ordinary reservation process.
 
-| id | acceptance check | source and reason | status |
-| --- | --- | --- | --- |
-| FR-01 | a client starting a booking receives the site screening questions. | ordinary reservation process, step 1. staff need a screening result. | represented in design |
-| FR-02 | a client with a failed or missing result cannot select an appointment. a passing result allows selection. | ordinary reservation process, step 2. screening comes before selection. | represented in design |
-| FR-03 | a client who passed can see the site, date and time of an available block. a full block cannot be selected. | ordinary reservation process, step 3. the client needs to know where and when to arrive. | represented in design |
-| FR-04 | a reservation cannot be completed if any required contact field is missing. | screening and client information. staff need the required contact details. | represented in design |
-| FR-05 | a library partner assisting a client follows the same screening, household and capacity rules as the hartwick phone line. | ordinary reservation process, partner paragraph. the booking channel must not change the rules. | represented in design |
-| FR-06 | seven appointments in a block leave room for an eighth. a ninth reservation is refused and the count stays at eight. | service locations and recurring schedules. each block has eight spots. | represented in design |
-| FR-07 | once a household is identified, a second booking for that household at another site is refused. the original appointment stays recorded. | household appointment rule. the limit applies across the program. the matching procedure is open. | represented in design |
-| FR-08 | after a partner takes the last spot, another channel sees that the block is full. | problem statement and ordinary reservation process. all channels need the same availability. | represented in design |
+the diagrams show screening, booking, client details, capacity, the household limit, and a shared schedule.
+the partner's screening and slot-viewing connections still need to be added.
+the method for matching households is still undecided.
 
-## business rules
+## class rules
 
-| id | rule and check | source | status |
-| --- | --- | --- | --- |
-| BR-01 | each household may make one appointment across the program. check two different sites as described in FR-07. | household appointment rule | represented in design |
-| BR-02 | each appointment lasts one hour. each block holds eight appointments. check the eighth and ninth attempts as described in FR-06. | service locations and recurring schedules | represented in design |
-| BR-03 | offer blocks only on the service days and at the times below. for example, a saturday library event has four blocks and leaves noon free. | service locations and recurring schedules | future work |
+- BR-01: one appointment per household across the program. this rule is confirmed and in the design only. check: reject a second appointment, even at another site. source: household appointment rule.
+- BR-02: appointments last one hour. each block holds eight appointments. this is in the design only. check: verify the block length and allow eight bookings, not nine. source: service locations and recurring schedules.
+- BR-03: offer blocks only on the service days and times below. this is future work. check: a saturday library event has four blocks and no noon block. source: service locations and recurring schedules.
 
-| location | service days | block start times | daily capacity |
-| --- | --- | --- | --- |
-| hartwick campus | mondays and tuesdays | 6 p.m., 7 p.m. | 16 |
-| local library | saturdays | 10 a.m., 11 a.m., 1 p.m., 2 p.m. | 32 per event |
-| norwich | fridays in february | same four daytime starts | 32 |
-| utica | first friday in april | same four daytime starts | 32 |
-| binghamton | other operating-season fridays before april 15, excluding norwich and utica dates | same four daytime starts | 32 |
+## service times
 
-## nonfunctional requirements
+source: service locations and recurring schedules.
 
-| id | requirement and acceptance check | source and reason | status |
-| --- | --- | --- | --- |
-| NFR-01 | protect client privacy. review each proposed extra client field with the manager and record its agreed purpose before collecting it. | screening and client information. the brief requires an agreed purpose for additional information. | future work |
-| NFR-02 | keep booking details clear. when shown an available appointment, a client or partner can identify its site, date and time from that choice. | ordinary reservation process, step 3. a client needs all three details to choose correctly. | future work |
+- hartwick campus: mondays and tuesdays at 6 p.m. and 7 p.m. 16 appointments per day.
+- daytime blocks start at 10 a.m., 11 a.m., 1 p.m., and 2 p.m. 32 appointments per day or event.
+- local library: saturdays, using the daytime blocks.
+- norwich: fridays in february, using the daytime blocks.
+- utica: the first friday in april, using the daytime blocks.
+- binghamton: other fridays in the operating season before april 15, excluding norwich and utica dates. uses the daytime blocks.
 
-## questions for the meeting
+## other requirements
 
-- which individual requirement was assigned, and what result would demonstrate it?
-- what screening questions does the site ask, how is income defined and what counts as passing?
-- what does one household appointment cover? how does a partner recognize a household that booked through another channel? name, phone and zip alone do not establish that.
-- who can confirm, correct or cancel a reservation? how do cancellations and follow-ups affect the household rule?
+these are future work.
 
-the requirements above use the course VITA project brief. the program-wide household rule is confirmed. its matching procedure and the individual extension are still open.
+- NFR-01: protect client privacy. check: get the manager's agreement on the purpose of each extra client field before collecting it. source: screening and client information.
+- NFR-02: make booking details easy to read. check: a client or partner can identify the site, date, and time of a choice. source: ordinary reservation process, step 3.
