@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net" type="device">
   <diagram id="vita-use-case" name="Use Case Diagram">
-    <mxGraphModel dx="1300" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="550" math="0" shadow="0">
+    <mxGraphModel dx="1300" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1020" pageHeight="660" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="system" value="" style="fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="195" y="25" width="600" height="500" as="geometry" />
+          <mxGeometry x="195" y="25" width="600" height="612" as="geometry" />
         </mxCell>
         <mxCell id="system-title" value="VITA appointment reservation system" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;align=center;" vertex="1" parent="1">
           <mxGeometry x="242" y="40" width="506" height="34" as="geometry" />
@@ -56,9 +56,39 @@
         <mxCell id="edge6" value="" style="edgeStyle=none;strokeColor=#333333;fontFamily=Arial;fontSize=13;endArrow=none;" source="partner" target="book" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge7" value="include" style="edgeStyle=none;strokeColor=#333333;fontFamily=Arial;fontSize=13;dashed=1;endArrow=open;endFill=0;" source="book" target="limit" edge="1" parent="1">
+        <mxCell id="edge7" value="«include»" style="edgeStyle=none;strokeColor=#333333;fontFamily=Arial;fontSize=13;dashed=1;endArrow=open;endFill=0;" source="book" target="limit" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="37" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="drop" value="View drop-off instructions" style="ellipse;fontFamily=Arial;fontSize=15;strokeColor=#333333;fillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="304" y="551" width="216" height="54" />
+        </mxCell>
+        <mxCell id="choice-note" value="After passing screening and entering&#10;full name, phone, and ZIP code,&#10;the Client chooses Book appointment&#10;or View drop-off instructions." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=note;size=12;fillColor=#ffffff;fontSize=13;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="534" y="525" width="248" height="93" />
+        </mxCell>
+        <mxCell id="client-drop" value="" style="edgeStyle=none;rounded=0;endArrow=none;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="client" target="drop">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="94" y="578" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="partner-screen" value="" style="edgeStyle=none;rounded=0;endArrow=none;strokeColor=#333333;exitX=0.14;exitY=0;entryX=0.9;entryY=0.8;jumpStyle=arc;jumpSize=8;" edge="1" parent="1" source="partner" target="screen">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="841" y="280" />
+              <mxPoint x="606" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="partner-available" value="" style="edgeStyle=none;rounded=0;endArrow=none;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0.90;entryY=0.78;jumpStyle=arc;jumpSize=8;" edge="1" parent="1" source="partner" target="available">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="999" y="355" />
+              <mxPoint x="999" y="170" />
+              <mxPoint x="552" y="170" />
+            </Array>
           </mxGeometry>
         </mxCell>
       </root>
