@@ -1,0 +1,19 @@
+<!-- 12/04/2026
+screening.html — Starts simulated screening for all booking channels in templates/.
+Version: 0.1
+@TwlxsDev -->
+{% extends "base.html" %}
+{% block title %}Simulated screening{% endblock %}
+{% block body %}
+<p>Use a fictional case. These practice questions demonstrate the booking flow. The course screening questionnaire has not been supplied.</p>
+<form action="/screening" method="post">
+  <label>Booking channel <select name="channel">{% for key, label in channels.items() %}<option value="{{ key }}" {% if key == channel %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  {% for field, question in [('scenario', 'Are you using a fictional client for this demonstration?'), ('eligible', 'Does the demo case say this client passes screening?')] %}
+  <fieldset><legend>{{ question }}</legend>
+    <label class="inline"><input type="radio" name="{{ field }}" value="yes" required> Yes</label>
+    <label class="inline"><input type="radio" name="{{ field }}" value="no" required> No</label>
+  </fieldset>
+  {% endfor %}
+  <button>Check screening</button>
+</form>
+{% endblock %}

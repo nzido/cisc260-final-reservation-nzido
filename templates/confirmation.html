@@ -1,0 +1,10 @@
+<!-- 12/04/2026
+confirmation.html — Shows the saved appointment site, date, and time in templates/.
+Version: 0.1
+@TwlxsDev -->
+{% extends "base.html" %}
+{% block title %}Appointment booked{% endblock %}
+{% block body %}
+<dl><dt>Site</dt><dd>{{ block.site }}</dd><dt>Date</dt><dd>{{ block.start_time|day }}</dd><dt>Time (Eastern)</dt><dd>{{ block.start_time|clock }} – {{ block.end_time|clock }}</dd></dl>
+<a href="/">Start another screening</a>
+{% endblock %}

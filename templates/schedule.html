@@ -1,0 +1,25 @@
+<!-- 12/04/2026
+schedule.html — Displays shared site availability and booking controls in templates/.
+Version: 0.1
+@TwlxsDev -->
+{% extends "base.html" %}
+{% block title %}{{ 'Staff schedule' if staff else 'Book an in-person appointment' }}{% endblock %}
+{% block body %}
+{% if staff %}<p>All channels share this schedule. <a href="/?channel=staff">Start a phone-line booking</a></p>{% endif %}
+<form method="get" action="{{ '/staff' if staff else '/booking' }}" class="filter">
+  <label>Service site <select name="site">{% for name in sites %}<option {% if name == site %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+  <button>Show times</button>
+</form>
+<h2>{{ site }}</h2>
+<table>
+  <thead><tr><th scope="col">Date</th><th scope="col">Time (Eastern)</th><th scope="col">Open spots</th>{% if not staff %}<th scope="col">Appointment</th>{% endif %}</tr></thead>
+  <tbody>{% for block in blocks %}
+    <tr><td>{{ block.start_time|day }}</td><td>{{ block.start_time|clock }} – {{ block.end_time|clock }}</td><td>{{ block.remaining }} of {{ block.capacity }}</td>
+      {% if not staff %}<td>{% if block.remaining %}
+        <form action="/booking" method="post"><input type="hidden" name="site" value="{{ site }}"><input type="hidden" name="slot_id" value="{{ block.slot_id }}"><button aria-label="Book {{ site }} on {{ block.start_time|day }} at {{ block.start_time|clock }}">Book</button></form>
+      {% else %}Block full{% endif %}</td>{% endif %}
+    </tr>
+  {% endfor %}</tbody>
+</table>
+{% if not staff %}<p><a href="/choices">Back to service choices</a></p>{% endif %}
+{% endblock %}

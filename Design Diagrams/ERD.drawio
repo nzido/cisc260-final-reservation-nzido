@@ -56,7 +56,7 @@
         <mxCell id="client" value="&lt;b&gt;CLIENT&lt;/b&gt;&lt;hr/&gt;client_id  PK&lt;br/&gt;household_id  FK&lt;br/&gt;full_name&lt;br/&gt;phone&lt;br/&gt;zip_code" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="540" y="103" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="screening" value="&lt;b&gt;SCREENING&lt;/b&gt;&lt;hr/&gt;screening_id  PK&lt;br/&gt;client_id  FK&lt;br/&gt;passed&lt;br/&gt;completed_at" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="screening" value="&lt;b&gt;SCREENING&lt;/b&gt;&lt;hr/&gt;screening_id  PK&lt;br/&gt;client_id  FK (optional until details)&lt;br/&gt;passed&lt;br/&gt;completed_at&lt;br/&gt;channel" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
           <mxGeometry x="1005" y="103" width="345" height="228" as="geometry" />
         </mxCell>
         <mxCell id="location" value="&lt;b&gt;LOCATION&lt;/b&gt;&lt;hr/&gt;location_id  PK&lt;br/&gt;name&lt;br/&gt;address&lt;br/&gt;service_day" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
@@ -77,8 +77,8 @@
         <mxCell id="mult0b" value="0..*" style="text;align=center;strokeColor=none;fillColor=#ffffff;fontFamily=Arial;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="499" y="167" width="30" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="mult1a" value="1" style="text;align=center;strokeColor=none;fillColor=#ffffff;fontFamily=Arial;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="885" y="167" width="30" height="20" as="geometry" />
+        <mxCell id="mult1a" value="0..1" style="text;align=center;strokeColor=none;fillColor=#ffffff;fontFamily=Arial;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="885" y="167" width="38" height="20" as="geometry" />
         </mxCell>
         <mxCell id="mult1b" value="0..*" style="text;align=center;strokeColor=none;fillColor=#ffffff;fontFamily=Arial;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="963" y="167" width="30" height="20" as="geometry" />

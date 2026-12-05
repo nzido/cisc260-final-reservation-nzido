@@ -1,0 +1,21 @@
+<!-- 12/04/2026
+base.html — Provides the shared page layout in templates/.
+Version: 0.1
+@TwlxsDev -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Hartwick VITA</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+  <header><nav aria-label="Main navigation"><a class="brand" href="/">Hartwick VITA</a><a href="/staff">Staff schedule</a></nav></header>
+  <main>
+    <h1>{{ self.title() }}</h1>
+    {% if error %}<p role="alert" class="alert">{{ error }}</p>{% endif %}
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

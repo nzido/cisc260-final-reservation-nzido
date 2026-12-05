@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="c4-container-diagram" name="C4 Container Diagram">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" page="1" pageScale="1" pageWidth="1100" pageHeight="820">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="VITA appointment reservation system · C4 container diagram" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;">
+          <mxGeometry as="geometry" x="40" y="22" width="1020" height="42" />
+        </mxCell>
+        <mxCell id="client" parent="1" vertex="1" value="&lt;b&gt;Client&lt;/b&gt;&lt;br/&gt;[Person]&lt;br/&gt;Books or views drop-off instructions" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;fontSize=15;">
+          <mxGeometry as="geometry" x="42" y="95" width="286" height="94" />
+        </mxCell>
+        <mxCell id="partner" parent="1" vertex="1" value="&lt;b&gt;Scheduling partner&lt;/b&gt;&lt;br/&gt;[Person]&lt;br/&gt;Books for a screened client" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;fontSize=15;">
+          <mxGeometry as="geometry" x="408" y="95" width="286" height="94" />
+        </mxCell>
+        <mxCell id="staff" parent="1" vertex="1" value="&lt;b&gt;Staff&lt;/b&gt;&lt;br/&gt;[Person]&lt;br/&gt;Views the schedule or books by phone" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;fontSize=15;">
+          <mxGeometry as="geometry" x="774" y="95" width="286" height="94" />
+        </mxCell>
+        <mxCell id="browser" parent="1" vertex="1" value="&lt;b&gt;Web browser&lt;/b&gt;&lt;br/&gt;[External software system]&lt;br/&gt;Displays HTML forms and sends selections." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;">
+          <mxGeometry as="geometry" x="332" y="277" width="436" height="90" />
+        </mxCell>
+        <mxCell id="client-browser" parent="1" edge="1" source="client" target="browser" value="" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;edgeStyle=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="partner-browser" parent="1" edge="1" source="partner" target="browser" value="" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;edgeStyle=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="staff-browser" parent="1" edge="1" source="staff" target="browser" value="" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;edgeStyle=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=14;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" vertex="1" value="" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;fillColor=none;dashed=1;">
+          <mxGeometry as="geometry" x="60" y="433" width="980" height="293" />
+        </mxCell>
+        <mxCell id="system-title" parent="1" vertex="1" value="VITA appointment reservation system" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;fontStyle=1;">
+          <mxGeometry as="geometry" x="80" y="445" width="340" height="30" />
+        </mxCell>
+        <mxCell id="web" parent="1" vertex="1" value="&lt;b&gt;Reservation web app&lt;/b&gt;&lt;br/&gt;[Container · Python, FastAPI, Jinja2]&lt;br/&gt;&lt;br/&gt;Screens clients, renders HTML and checks&lt;br/&gt;booking rules. Serves drop-off instructions." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;">
+          <mxGeometry as="geometry" x="96" y="510" width="418" height="150" />
+        </mxCell>
+        <mxCell id="db" parent="1" vertex="1" value="&lt;b&gt;Reservation database&lt;/b&gt;&lt;br/&gt;[Container · SQLite file]&lt;br/&gt;&lt;br/&gt;Stores screening, clients and appointments.&lt;br/&gt;Exposes shared block counts." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;">
+          <mxGeometry as="geometry" x="640" y="510" width="366" height="150" />
+        </mxCell>
+        <mxCell id="browser-app" parent="1" edge="1" source="browser" target="web" value="HTTP · forms and HTML" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;edgeStyle=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=14;exitX=0.24;exitY=1;entryX=0.82;entryY=0;verticalAlign=bottom;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="offset" x="0" y="-20" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-db" parent="1" edge="1" source="web" target="db" value="SQL&lt;br/&gt;read / write" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=#ffffff;html=1;fontSize=16;edgeStyle=none;endArrow=open;endFill=0;labelBackgroundColor=#ffffff;fontSize=14;exitX=1;exitY=0.5;entryX=0;entryY=0.5;verticalAlign=bottom;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

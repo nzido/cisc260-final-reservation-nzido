@@ -1,0 +1,16 @@
+<!-- 12/04/2026
+details.html — Collects the fictional client's contact and household details in templates/.
+Version: 0.1
+@TwlxsDev -->
+{% extends "base.html" %}
+{% block title %}Client details{% endblock %}
+{% block body %}
+<p>Use fictional details. Everyone in the same demo household must use the same household ID, even at a different site.</p>
+<form method="post" action="/details" autocomplete="off">
+  <label>Full name <input name="full_name" value="{{ values.full_name }}" required></label>
+  <label>Phone number <input type="tel" name="phone" value="{{ values.phone }}" required></label>
+  <label>ZIP code <input name="zip_code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" value="{{ values.zip_code }}" required></label>
+  <label>Fictional household ID <input name="household_id" placeholder="HH-MAPLE" value="{{ values.household_id }}" required></label>
+  <button>Continue</button>
+</form>
+{% endblock %}

@@ -1,2 +1,11 @@
 .venv/
 __pycache__/
+data/
+*.sqlite
+*.sqlite3
+*.db
+*-journal
+*-shm
+*-wal
+*.py[cod]
+.DS_Store
