@@ -1,7 +1,3 @@
-# 12/04/2026
-# reservations.py — Validates client details and manages SQLite reservations at the repository root.
-# Version: 0.1
-# @TwlxsDev
 import re
 import secrets
 import sqlite3
@@ -95,6 +91,7 @@ class ReservationStore:
 
     def book_appointment(self, token, slot_id):
         with self.connect() as db:
+            # Hold the write lock from the first check through the appointment insert.
             db.execute("BEGIN IMMEDIATE")
             client = db.execute("""
                 SELECT c.client_id, c.household_id, s.channel FROM screening s
@@ -103,12 +100,22 @@ class ReservationStore:
             """, (token,)).fetchone()
             if client is None:
                 raise FlowStopped("Pass screening and enter your client details first.")
+
             household = client["household_id"]
-            if db.execute("SELECT 1 FROM appointment WHERE household_id = ?", (household,)).fetchone():
-                raise BookingConflict("Household already booked. Your household’s original appointment is still reserved.")
-            block = db.execute("SELECT remaining FROM block_schedule WHERE slot_id = ?", (slot_id,)).fetchone()
+            existing = db.execute(
+                "SELECT 1 FROM appointment WHERE household_id = ?", (household,)
+            ).fetchone()
+            if existing is not None:
+                raise BookingConflict(
+                    "Household already booked. Your household’s original appointment is still reserved."
+                )
+
+            block = db.execute(
+                "SELECT remaining FROM block_schedule WHERE slot_id = ?", (slot_id,)
+            ).fetchone()
             if block is None or block["remaining"] <= 0:
                 raise BookingConflict("Block full or unavailable. Choose another time.")
+
             db.execute("""
                 INSERT INTO appointment(household_id, client_id, screening_id, slot_id, booked_by)
                 VALUES (?, ?, ?, ?, ?)

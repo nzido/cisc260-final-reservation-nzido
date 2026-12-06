@@ -1,8 +1,3 @@
--- 12/04/2026
--- schema.sql — Defines the VITA tables and shared schedule at the repository root.
--- Version: 0.1
--- @TwlxsDev
-
 CREATE TABLE IF NOT EXISTS household (
     household_id TEXT PRIMARY KEY NOT NULL,
     zip_code TEXT NOT NULL

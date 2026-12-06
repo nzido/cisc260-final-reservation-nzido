@@ -1,7 +1,3 @@
-/* 12/04/2026
-site.css — Styles the VITA forms and schedule in static/.
-Version: 0.1
-@TwlxsDev */
 :root { color: #182e34; background: #f6f8f6; font: 17px/1.5 "Source Sans 3", Arial, sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; }

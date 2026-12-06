@@ -1,7 +1,3 @@
-# 12/04/2026
-# demo_data.py — Seeds the separate fictional SQLite demo at the repository root.
-# Version: 0.1
-# @TwlxsDev
 import argparse
 import os
 from pathlib import Path
@@ -17,7 +13,12 @@ def populate_demo(store):
     first = store.schedule("Hartwick campus")[0]
     for number in range(1, 8):
         token = store.start_screening("client")
-        details = ClientDetails(f"Demo Client {number}", f"607-555-010{number}", "13820", f"HH-SEED-{number}")
+        details = ClientDetails(
+            full_name=f"Demo Client {number}",
+            phone=f"607-555-010{number}",
+            zip_code="13820",
+            household_id=f"HH-SEED-{number}",
+        )
         store.save_details(token, details)
         store.book_appointment(token, first["slot_id"])
 

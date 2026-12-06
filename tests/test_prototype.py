@@ -1,7 +1,3 @@
-# 12/04/2026
-# test_prototype.py — Exercises live VITA pages and isolated SQLite databases in tests/.
-# Version: 0.1
-# @TwlxsDev
 import json
 import os
 import socket

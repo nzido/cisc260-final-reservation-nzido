@@ -1,7 +1,4 @@
-# 12/04/2026
-# season.py — Generates the fictional 2027 VITA service calendar at the repository root.
-# Version: 0.1
-# @TwlxsDev
+from calendar import FRIDAY, MONDAY, SATURDAY, TUESDAY
 from datetime import date, datetime, time, timedelta
 
 SEASON_START = date(2027, 2, 1)
@@ -16,17 +13,18 @@ SITES = {
 
 
 def site_for_day(day):
-    if day.weekday() in (0, 1):
+    weekday = day.weekday()
+    if weekday in (MONDAY, TUESDAY):
         return "Hartwick campus"
-    if day.weekday() == 5:
+    if weekday == SATURDAY:
         return "Local library"
-    if day.weekday() == 4:
-        if day.month == 2:
-            return "Norwich"
-        if day.month == 4 and day.day <= 7:
-            return "Utica"
-        return "Binghamton"
-    return None
+    if weekday != FRIDAY:
+        return None
+    if day.month == 2:
+        return "Norwich"
+    if day.month == 4 and day.day <= 7:
+        return "Utica"
+    return "Binghamton"
 
 
 def season_blocks():
