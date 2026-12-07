@@ -69,13 +69,15 @@ class ReservationStore:
             return db.execute("SELECT client_id FROM screening WHERE screening_id = ? AND passed = 1", (token,)).fetchone()
 
     def save_details(self, token, details):
-        details.validate()
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            row = db.execute("SELECT client_id FROM screening WHERE screening_id = ? AND passed = 1", (token,)).fetchone()
-            if row is None:
+            screening = db.execute(
+                "SELECT client_id FROM screening WHERE screening_id = ? AND passed = 1", (token,)
+            ).fetchone()
+            if screening is None:
                 raise FlowStopped("Pass the simulated screening first.")
-            if row["client_id"] is not None:
+            details.validate()
+            if screening["client_id"] is not None:
                 return  # A repeated form submission keeps the original client.
             db.execute("INSERT OR IGNORE INTO household VALUES (?, ?)", (details.household_id, details.zip_code))
             client = db.execute("""
@@ -91,7 +93,7 @@ class ReservationStore:
 
     def book_appointment(self, token, slot_id):
         with self.connect() as db:
-            # Hold the write lock from the first check through the appointment insert.
+            # only one booking can check and take the last spot at a time.
             db.execute("BEGIN IMMEDIATE")
             client = db.execute("""
                 SELECT c.client_id, c.household_id, s.channel FROM screening s
@@ -102,10 +104,10 @@ class ReservationStore:
                 raise FlowStopped("Pass screening and enter your client details first.")
 
             household = client["household_id"]
-            existing = db.execute(
-                "SELECT 1 FROM appointment WHERE household_id = ?", (household,)
+            household_booking = db.execute(
+                "SELECT appointment_id FROM appointment WHERE household_id = ?", (household,)
             ).fetchone()
-            if existing is not None:
+            if household_booking is not None:
                 raise BookingConflict(
                     "Household already booked. Your household’s original appointment is still reserved."
                 )

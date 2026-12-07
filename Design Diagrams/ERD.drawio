@@ -47,28 +47,28 @@
             <mxPoint x="1180" y="475" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="erd-title" value="VITA Reservation System - ERD" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=23;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="erd-title" value="vita database · erd" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=23;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="480" y="30" width="500" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="household" value="&lt;b&gt;HOUSEHOLD&lt;/b&gt;&lt;hr/&gt;household_id  PK&lt;br/&gt;zip_code" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="household" value="&lt;b&gt;household&lt;/b&gt;&lt;hr/&gt;household_id  pk&lt;br/&gt;zip_code" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;sketch=1;jiggle=1;" vertex="1" parent="1">
           <mxGeometry x="75" y="103" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="client" value="&lt;b&gt;CLIENT&lt;/b&gt;&lt;hr/&gt;client_id  PK&lt;br/&gt;household_id  FK&lt;br/&gt;full_name&lt;br/&gt;phone&lt;br/&gt;zip_code" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="client" value="&lt;b&gt;client&lt;/b&gt;&lt;hr/&gt;client_id  pk&lt;br/&gt;household_id  fk&lt;br/&gt;full_name&lt;br/&gt;phone&lt;br/&gt;zip_code" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;sketch=1;jiggle=1;" vertex="1" parent="1">
           <mxGeometry x="540" y="103" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="screening" value="&lt;b&gt;SCREENING&lt;/b&gt;&lt;hr/&gt;screening_id  PK&lt;br/&gt;client_id  FK (optional until details)&lt;br/&gt;passed&lt;br/&gt;completed_at&lt;br/&gt;channel" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="screening" value="&lt;b&gt;screening&lt;/b&gt;&lt;hr/&gt;screening_id  pk&lt;br/&gt;client_id  fk (optional until details)&lt;br/&gt;passed&lt;br/&gt;completed_at&lt;br/&gt;channel" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;sketch=1;jiggle=1;" vertex="1" parent="1">
           <mxGeometry x="1005" y="103" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="location" value="&lt;b&gt;LOCATION&lt;/b&gt;&lt;hr/&gt;location_id  PK&lt;br/&gt;name&lt;br/&gt;address&lt;br/&gt;service_day" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="location" value="&lt;b&gt;location&lt;/b&gt;&lt;hr/&gt;location_id  pk&lt;br/&gt;name&lt;br/&gt;address&lt;br/&gt;service_day" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;sketch=1;jiggle=1;" vertex="1" parent="1">
           <mxGeometry x="75" y="475" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="slot" value="&lt;b&gt;TIME_SLOT&lt;/b&gt;&lt;hr/&gt;slot_id  PK&lt;br/&gt;location_id  FK&lt;br/&gt;start_time&lt;br/&gt;end_time&lt;br/&gt;capacity  (8)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="slot" value="&lt;b&gt;time_slot&lt;/b&gt;&lt;hr/&gt;slot_id  pk&lt;br/&gt;location_id  fk&lt;br/&gt;start_time&lt;br/&gt;end_time&lt;br/&gt;capacity  (8)" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;sketch=1;jiggle=1;" vertex="1" parent="1">
           <mxGeometry x="540" y="475" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="appointment" value="&lt;b&gt;APPOINTMENT&lt;/b&gt;&lt;hr/&gt;appointment_id  PK&lt;br/&gt;household_id  FK UNIQUE&lt;br/&gt;client_id  FK&lt;br/&gt;screening_id  FK&lt;br/&gt;slot_id  FK&lt;br/&gt;booked_by" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="appointment" value="&lt;b&gt;appointment&lt;/b&gt;&lt;hr/&gt;appointment_id  pk&lt;br/&gt;household_id  fk unique&lt;br/&gt;client_id  fk&lt;br/&gt;screening_id  fk&lt;br/&gt;slot_id  fk&lt;br/&gt;booked_by" style="shape=rectangle;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=15;fillColor=#ffffff;strokeColor=#111111;strokeWidth=2;fontFamily=Arial;fontSize=16;sketch=1;jiggle=1;" vertex="1" parent="1">
           <mxGeometry x="1005" y="475" width="345" height="228" as="geometry" />
         </mxCell>
-        <mxCell id="legend" value="PK = primary key     |     FK = foreign key" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+        <mxCell id="legend" value="pk = primary key     |     fk = foreign key" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;" vertex="1" parent="1">
           <mxGeometry x="220" y="722" width="1050" height="30" as="geometry" />
         </mxCell>
         <mxCell id="mult0a" value="1" style="text;align=center;strokeColor=none;fillColor=#ffffff;fontFamily=Arial;fontSize=14;" vertex="1" parent="1">

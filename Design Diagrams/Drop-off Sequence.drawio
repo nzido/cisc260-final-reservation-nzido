@@ -5,43 +5,43 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="Drop-off Sequence" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=22;align=center;" vertex="1" parent="1">
+        <mxCell id="title" value="drop-off sequence" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=22;align=center;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="20" y="12" width="1070" height="34" />
         </mxCell>
-        <mxCell id="precondition" value="Client has passed screening and entered full name, phone number, and ZIP code." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;" vertex="1" parent="1">
+        <mxCell id="precondition" value="the client passed screening and filled in their details." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="20" y="50" width="1070" height="26" />
         </mxCell>
-        <mxCell id="client" value="Client" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="client" value="client" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="47" y="95" width="146" height="675" />
         </mxCell>
-        <mxCell id="html" value="HTML page" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="html" value="html page" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="482" y="95" width="146" height="675" />
         </mxCell>
-        <mxCell id="api" value="FastAPI" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="api" value="fastapi" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="917" y="95" width="146" height="675" />
         </mxCell>
-        <mxCell id="choose" value="Choose “Drop off my documents”" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.130370370;exitPerimeter=0;entryX=0.5;entryY=0.130370370;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
+        <mxCell id="choose" value="choose “drop off my documents”" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.130370370;exitPerimeter=0;entryX=0.5;entryY=0.130370370;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="locations" value="Request drop-off locations" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.189629628;exitPerimeter=0;entryX=0.5;entryY=0.189629628;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
+        <mxCell id="locations" value="ask for drop-off sites" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.189629628;exitPerimeter=0;entryX=0.5;entryY=0.189629628;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="options" value="Hartwick campus or mobile partner" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.248888885;exitPerimeter=0;entryX=0.5;entryY=0.248888885;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
+        <mxCell id="options" value="hartwick campus or mobile partner" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.248888885;exitPerimeter=0;entryX=0.5;entryY=0.248888885;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="display" value="Show location choices" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.308148153;exitPerimeter=0;entryX=0.5;entryY=0.308148153;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="display" value="show both sites" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.308148153;exitPerimeter=0;entryX=0.5;entryY=0.308148153;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="choose-location" value="Select a location" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.376296292;exitPerimeter=0;entryX=0.5;entryY=0.376296292;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
+        <mxCell id="choose-location" value="select a location" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.376296292;exitPerimeter=0;entryX=0.5;entryY=0.376296292;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="request" value="Request instructions for this location" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.440000000;exitPerimeter=0;entryX=0.5;entryY=0.440000000;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
+        <mxCell id="request" value="ask for this site’s instructions" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.440000000;exitPerimeter=0;entryX=0.5;entryY=0.440000000;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
         <mxCell id="alt-frame" value="" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=none;pointerEvents=0;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="35" y="416" width="1040" height="266" />
         </mxCell>
-        <mxCell id="guard-0" value="alt   [Hartwick campus]" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=14;fontStyle=1;align=left;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="guard-0" value="alt   [hartwick campus]" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=14;fontStyle=1;align=left;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="45" y="419" width="167" height="24" />
         </mxCell>
         <mxCell id="divider-1" style="endArrow=none;dashed=1;strokeColor=#777777;" parent="1" edge="1">
@@ -53,22 +53,22 @@
         <mxCell id="guard-1" value="[mobile partner]" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=14;fontStyle=1;align=left;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="45" y="559" width="145" height="24" />
         </mxCell>
-        <mxCell id="campus-return" value="Return Hartwick campus instructions" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.565925930;exitPerimeter=0;entryX=0.5;entryY=0.565925930;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
+        <mxCell id="campus-return" value="send campus hours and room" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.565925930;exitPerimeter=0;entryX=0.5;entryY=0.565925930;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="campus-display" value="GOL 221 · Monday and Tuesday 2–4 p.m.&#10;Thursday 10 a.m.–4 p.m." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.651851852;exitPerimeter=0;entryX=0.5;entryY=0.651851852;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="campus-display" value="gol 221 · monday and tuesday 2–4 p.m.&#10;thursday 10 a.m.–4 p.m." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.651851852;exitPerimeter=0;entryX=0.5;entryY=0.651851852;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="partner-return" value="Return mobile partner instructions" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.776296295;exitPerimeter=0;entryX=0.5;entryY=0.776296295;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
+        <mxCell id="partner-return" value="send partner phone number" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.776296295;exitPerimeter=0;entryX=0.5;entryY=0.776296295;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="partner-display" value="Call 607-555-0142 ahead of time." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.835555552;exitPerimeter=0;entryX=0.5;entryY=0.835555552;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="partner-display" value="call 607-555-0142 ahead of time." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.835555552;exitPerimeter=0;entryX=0.5;entryY=0.835555552;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="pickup" value="VITA staff will prepare your return and call you&#10;when it is ready for pickup." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.971851851;exitPerimeter=0;entryX=0.5;entryY=0.971851851;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="pickup" value="vita staff prepare your return.&#10;they call when it is ready for pickup." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.971851851;exitPerimeter=0;entryX=0.5;entryY=0.971851851;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="spots" value="Viewing these instructions uses zero appointment spots." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="spots" value="reading this page uses zero spots." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="220" y="779" width="670" height="27" />
         </mxCell>
       </root>

@@ -1,47 +1,45 @@
-# VITA reservation requirements
+# vita requirements
 
-## Implemented prototype
+## booking
 
-The local FastAPI app starts with simulated screening, collects fictional client details, and offers in-person booking or document drop-off. HTML booking and staff pages and the JSON schedule at `GET /slots` read the same SQLite database. Bookings persist after restart. Source references below refer to sections of the course VITA project brief.
+- FR-01 — start with two practice questions. both answers must be yes. the course screening questions are still missing.
+- FR-02 — clients must pass screening and finish their details before they can book or see drop-off instructions.
+- FR-03 — show the site, date, time, and open spots. only open blocks have a book button.
+- FR-04 — ask for a full name, phone number, and five-digit zip code. ask again if anything is missing.
+- FR-05 — a client can book online. a partner or a staff member on the phone can book for them.
+- FR-06 / BR-02 — a block lasts one hour and holds eight appointments. check again when someone clicks book. if the last spot is gone, show the other times.
+- FR-07 / BR-01 — one household gets one appointment across all sites. booking at hartwick counts at the library too.
+- FR-08 — everyone uses the same schedule. if a partner takes the last spot, staff see zero spots when they refresh. bookings stay saved after a restart.
 
-| ID | Working behavior and acceptance check | Course source |
-|---|---|---|
-| FR-01 | Start with simulated screening. Both questions require a Yes. Missing or failed answers stop progression. | Ordinary reservation process, step 1 |
-| FR-02 | Require a recorded screening pass and completed client details at the service choice, booking, and drop-off routes. A direct booking submission without them is refused. | Ordinary reservation process, step 2 |
-| FR-03 | Show site, date, and one-hour blocks with their open counts. A full block has no booking button. A stale submission returns refreshed availability. | Ordinary reservation process, step 3 |
-| FR-04 | Require full name, phone number, and five-digit ZIP code. Missing details keep the form open. | Screening and client information |
-| FR-05 | Scheduling partners and phone-line staff can screen and book on behalf of clients through the same route and transaction as clients. | Ordinary reservation process, partner paragraph |
-| FR-06 | Check capacity at save time. The eighth household can book, and a ninth household receives a full-block message. | Service locations and recurring schedules |
-| FR-07 | Reject a second appointment for the same fictional household ID anywhere in the program, preserving the first appointment. | Household appointment rule |
-| FR-08 | A partner taking the last spot changes availability for clients and staff at the next page load. A stale choice is checked again when submitted. | Problem statement and ordinary reservation process |
+## individual requirement FR01 — offer document drop-off
 
-## Extension FR01 — Offer document drop-off
+after screening and details, the client can pick “drop off my documents” and choose a site.
 
-After screening and details, show **Book an in-person appointment** and **Drop off my documents**. A client choosing drop-off selects a location.
+- hartwick campus uses gol 221. drop off on monday or tuesday from 2–4 p.m., or thursday from 10 a.m.–4 p.m.
+- for the mobile partner, call 607-555-0142 ahead of time. this is a made-up number.
 
-- **Hartwick campus.** GOL 221, Monday and Tuesday 2–4 p.m. and Thursday 10 a.m.–4 p.m.
-- **Mobile partner.** “Call 607-555-0142 ahead of time.” This number is fictional.
-- Both display “VITA staff will prepare your return and call you when it is ready for pickup.” Opening either page uses zero appointment spots. The live tests compare the total appointment count and every block's availability before and after viewing each page.
+vita staff prepare the return and call when it is ready for pickup. reading either page uses zero appointment spots.
 
-## Class rules and service times
+## BR-03 — appointment times
 
-- **BR-01.** One appointment per household across all sites. A unique household ID on each appointment enforces the rule in SQLite.
-- **BR-02.** Each block lasts one hour and holds eight appointments. The save transaction checks capacity under a write lock. A SQLite insert trigger also enforces the limit.
-- **BR-03.** The demo generates only the blocks below, in Eastern time. Each daytime event has four blocks and no noon start.
+the demo runs from february 1 through april 14, 2027. all times are eastern.
 
-| Site | Days | One-hour block start times |
-|---|---|---|
-| Hartwick campus | Mondays and Tuesdays | 6 p.m., 7 p.m. (16 places per day) |
-| Local library | Saturdays | 10 a.m., 11 a.m., 1 p.m., 2 p.m. (32 places) |
-| Norwich | Fridays in February | Same four daytime blocks |
-| Utica | First Friday in April | Same four daytime blocks |
-| Binghamton | Other operating-season Fridays before April 15, excluding Norwich and Utica | Same four daytime blocks |
+- hartwick campus takes appointments on mondays and tuesdays at 6 and 7 p.m.
+- daytime blocks start at 10 a.m., 11 a.m., 1 p.m., and 2 p.m.
+- the local library uses those blocks on saturdays. norwich uses them on fridays in february.
+- utica gets the first friday in april. binghamton gets the other fridays before april 15 that norwich and utica do not use.
 
-## Other requirements and limits
+## demo limits
 
-- **NFR-01, client privacy.** The demo asks for the three required contact fields and a fictional household ID for the one-household rule. Staff and JSON schedules expose counts and times. Generated databases stay local and are ignored by Git. Manager agreement on any extra real-client fields remains outstanding. Source: screening and client information.
-- **NFR-02, readable booking details.** Clients and partners see the selected site, date, and time on confirmation. Source: ordinary reservation process, step 3.
-- **Screening.** The course questionnaire was absent from the repo. The clearly labeled simulated questions ask whether the case is fictional and whether its scenario specifies a pass. They cannot establish real VITA eligibility.
-- **Households.** The real matching method is undecided. For demonstrations, one fictional ID beginning with `HH-` identifies a household across sites and channels. Case is normalized. ZIP is contact information and may be shared by unrelated households.
-- **Season.** February 1 through April 14, 2027 is the chosen demo range based on the original February 2027 example and April cutoff. A definitive season start was not supplied.
-- **Roles and pickup.** Channel selection and the aggregate staff page are for a local fictional demo. Staff authentication, tax preparation, and pickup calls are outside this prototype.
+- NFR-01 — use made-up client details. people in the same household use the same id, like `hh-maple`. two households can share a zip code. the real household check is still undecided.
+- the database stays local. the staff page and `/slots` show times and counts. ask the manager before collecting extra details from real clients.
+- NFR-02 — the confirmation shows the site, date, and time.
+- the demo lets you pick a role. it has no staff login. staff handle the documents and pickup calls outside the app.
+
+## sources in the course brief
+
+- ordinary reservation process, steps 1–3 and the partner booking paragraph
+- screening and client information
+- service locations and recurring schedules
+- household appointment rule
+- shared schedule in the problem statement

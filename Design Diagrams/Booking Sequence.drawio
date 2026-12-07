@@ -5,55 +5,55 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="Booking Sequence" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=22;align=center;" vertex="1" parent="1">
+        <mxCell id="title" value="booking sequence" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=22;align=center;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="20" y="12" width="1100" height="34" />
         </mxCell>
-        <mxCell id="precondition" value="Client has passed screening and entered full name, phone number, and ZIP code." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;" vertex="1" parent="1">
+        <mxCell id="precondition" value="the client passed screening and filled in their details." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="20" y="50" width="1100" height="26" />
         </mxCell>
-        <mxCell id="client" value="Client" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="client" value="client" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="57" y="95" width="146" height="996" />
         </mxCell>
-        <mxCell id="html" value="HTML page" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="html" value="html page" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="347" y="95" width="146" height="996" />
         </mxCell>
-        <mxCell id="api" value="FastAPI" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="api" value="fastapi" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="637" y="95" width="146" height="996" />
         </mxCell>
-        <mxCell id="db" value="SQLite" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
+        <mxCell id="db" value="sqlite" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;shape=umlLifeline;perimeter=lifelinePerimeter;size=40;verticalAlign=top;align=center;spacingTop=8;fillColor=#ffffff;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="927" y="95" width="146" height="996" />
         </mxCell>
-        <mxCell id="choose" value="Choose in-person booking" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.08534137;exitPerimeter=0;entryX=0.5;entryY=0.08534137;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
+        <mxCell id="choose" value="choose in-person booking" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.08534137;exitPerimeter=0;entryX=0.5;entryY=0.08534137;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="request-slots" value="Request available slots" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.11847390;exitPerimeter=0;entryX=0.5;entryY=0.11847390;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
+        <mxCell id="request-slots" value="ask for open times" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.11847390;exitPerimeter=0;entryX=0.5;entryY=0.11847390;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="read-slots" value="Read shared schedule" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.15160643;exitPerimeter=0;entryX=0.5;entryY=0.15160643;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
+        <mxCell id="read-slots" value="read shared schedule" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.15160643;exitPerimeter=0;entryX=0.5;entryY=0.15160643;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="return-slots" value="Block times and open counts" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.18473896;exitPerimeter=0;entryX=0.5;entryY=0.18473896;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="db" target="api">
+        <mxCell id="return-slots" value="times and spots left" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.18473896;exitPerimeter=0;entryX=0.5;entryY=0.18473896;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="db" target="api">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="show-list" value="Render selected site and times" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.21787149;exitPerimeter=0;entryX=0.5;entryY=0.21787149;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
+        <mxCell id="show-list" value="send times for this site" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.21787149;exitPerimeter=0;entryX=0.5;entryY=0.21787149;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="display-slots" value="Show available times" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.25100402;exitPerimeter=0;entryX=0.5;entryY=0.25100402;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="display-slots" value="show available times" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.25100402;exitPerimeter=0;entryX=0.5;entryY=0.25100402;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="choose-time" value="Choose a time and confirm" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.29216867;exitPerimeter=0;entryX=0.5;entryY=0.29216867;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
+        <mxCell id="choose-time" value="choose a time and confirm" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.29216867;exitPerimeter=0;entryX=0.5;entryY=0.29216867;entryPerimeter=0;" edge="1" parent="1" source="client" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="request-book" value="Submit booking" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.32730924;exitPerimeter=0;entryX=0.5;entryY=0.32730924;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
+        <mxCell id="request-book" value="send chosen time" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.32730924;exitPerimeter=0;entryX=0.5;entryY=0.32730924;entryPerimeter=0;" edge="1" parent="1" source="html" target="api">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="read-checks" value="Begin write transaction. Check household&#10;and available capacity." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.36847390;exitPerimeter=0;entryX=0.5;entryY=0.36847390;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
+        <mxCell id="read-checks" value="lock database for booking.&#10;check household and open spots." style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.36847390;exitPerimeter=0;entryX=0.5;entryY=0.36847390;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="counts" value="Count and household result" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.40863454;exitPerimeter=0;entryX=0.5;entryY=0.40863454;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="db" target="api">
+        <mxCell id="counts" value="household booking and spots left" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.40863454;exitPerimeter=0;entryX=0.5;entryY=0.40863454;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="db" target="api">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="decision" value="FastAPI checks for one appointment per household across all sites and a maximum of eight per block." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="decision" value="one booking per household. eight spots per block." style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=15;align=center;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="164" y="514" width="802" height="27" />
         </mxCell>
         <mxCell id="alt-frame" value="" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;fillColor=none;pointerEvents=0;" vertex="1" parent="1">
@@ -68,7 +68,7 @@
             <mxPoint as="targetPoint" x="1102" y="704" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="guard-1" value="[household clear, block has 8 appointments]" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=14;fontStyle=1;align=left;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="guard-1" value="[no booking yet, block full]" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=14;fontStyle=1;align=left;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="48" y="707" width="335" height="24" />
         </mxCell>
         <mxCell id="divider-2" style="endArrow=none;dashed=1;strokeColor=#777777;" parent="1" edge="1">
@@ -77,37 +77,37 @@
             <mxPoint as="targetPoint" x="1102" y="852" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="guard-2" value="[household clear, block has fewer than 8 appointments]" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=14;fontStyle=1;align=left;fillColor=#ffffff;" vertex="1" parent="1">
+        <mxCell id="guard-2" value="[no booking yet, spot open]" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#222222;fontSize=14;fontStyle=1;align=left;fillColor=#ffffff;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="48" y="855" width="392" height="24" />
         </mxCell>
-        <mxCell id="cancel-household" value="End transaction without saving" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.52510040;exitPerimeter=0;entryX=0.5;entryY=0.52510040;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
+        <mxCell id="cancel-household" value="close without booking" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.52510040;exitPerimeter=0;entryX=0.5;entryY=0.52510040;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="household-result" value="Household already booked" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.55823293;exitPerimeter=0;entryX=0.5;entryY=0.55823293;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
+        <mxCell id="household-result" value="household already booked" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.55823293;exitPerimeter=0;entryX=0.5;entryY=0.55823293;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="show-household" value="Show household limit message" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.59236948;exitPerimeter=0;entryX=0.5;entryY=0.59236948;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="show-household" value="show household already booked" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.59236948;exitPerimeter=0;entryX=0.5;entryY=0.59236948;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="cancel-full" value="End transaction without saving" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.67469880;exitPerimeter=0;entryX=0.5;entryY=0.67469880;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
+        <mxCell id="cancel-full" value="close without booking" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.67469880;exitPerimeter=0;entryX=0.5;entryY=0.67469880;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="full-result" value="Block full" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.70783133;exitPerimeter=0;entryX=0.5;entryY=0.70783133;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
+        <mxCell id="full-result" value="block full" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.70783133;exitPerimeter=0;entryX=0.5;entryY=0.70783133;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="show-full" value="Ask client to choose another time" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.74096386;exitPerimeter=0;entryX=0.5;entryY=0.74096386;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="show-full" value="ask for another time" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.74096386;exitPerimeter=0;entryX=0.5;entryY=0.74096386;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="save" value="Insert APPOINTMENT and commit" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.82530120;exitPerimeter=0;entryX=0.5;entryY=0.82530120;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
+        <mxCell id="save" value="save appointment and commit" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.82530120;exitPerimeter=0;entryX=0.5;entryY=0.82530120;entryPerimeter=0;" edge="1" parent="1" source="api" target="db">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="saved" value="Appointment saved" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.86445783;exitPerimeter=0;entryX=0.5;entryY=0.86445783;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="db" target="api">
+        <mxCell id="saved" value="appointment saved" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.86445783;exitPerimeter=0;entryX=0.5;entryY=0.86445783;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="db" target="api">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="booked" value="Booked" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.90361446;exitPerimeter=0;entryX=0.5;entryY=0.90361446;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
+        <mxCell id="booked" value="booked" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.90361446;exitPerimeter=0;entryX=0.5;entryY=0.90361446;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="api" target="html">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="confirmation" value="Confirm site, date, and time" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.94277108;exitPerimeter=0;entryX=0.5;entryY=0.94277108;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
+        <mxCell id="confirmation" value="confirm site, date, and time" style="fontFamily=Arial;fontColor=#222222;strokeColor=#333333;edgeStyle=none;endArrow=open;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;verticalAlign=bottom;align=center;spacingBottom=4;exitX=0.5;exitY=0.94277108;exitPerimeter=0;entryX=0.5;entryY=0.94277108;entryPerimeter=0;dashed=1;" edge="1" parent="1" source="html" target="client">
           <mxGeometry as="geometry" relative="1" />
         </mxCell>
       </root>

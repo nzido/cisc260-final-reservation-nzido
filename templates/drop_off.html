@@ -1,13 +1,23 @@
 {% extends "base.html" %}
 {% block title %}Drop off my documents{% endblock %}
 {% block body %}
-{% if selected %}
-  <h2>{{ selected[0] }}</h2><p>{{ selected[1] }}</p>
+{% if location %}
+  {% if location == "hartwick" %}
+    <h2>hartwick campus</h2>
+    <p>GOL 221, Monday and Tuesday 2–4 p.m. and Thursday 10 a.m.–4 p.m.</p>
+  {% else %}
+    <h2>mobile partner</h2>
+    <p>Call 607-555-0142 ahead of time.</p>
+  {% endif %}
   <p>VITA staff will prepare your return and call you when it is ready for pickup.</p>
-  <p>Viewing these instructions uses zero appointment spots.</p><a href="/drop-off">Choose another location</a>
+  <p>this uses zero appointment spots.</p>
+  <a href="/drop-off">choose another location</a>
 {% else %}
   <p>Choose your drop-off location.</p>
-  <div class="choices">{% for key, info in locations.items() %}<a href="/drop-off?location={{ key }}">{{ info[0] }}</a>{% endfor %}</div>
+  <div class="choices">
+    <a href="/drop-off?location=hartwick">hartwick campus</a>
+    <a href="/drop-off?location=mobile">mobile partner</a>
+  </div>
 {% endif %}
-<p><a href="/choices">Back to service choices</a></p>
+<p><a href="/choices">back to service choices</a></p>
 {% endblock %}

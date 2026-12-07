@@ -1,15 +1,26 @@
 {% extends "base.html" %}
 {% block title %}Simulated screening{% endblock %}
 {% block body %}
-<p>Use a fictional case. These practice questions demonstrate the booking flow. The course screening questionnaire has not been supplied.</p>
+<p>use a made-up client. these are practice questions for the class demo.</p>
 <form action="/screening" method="post">
-  <label>Booking channel <select name="channel">{% for key, label in channels.items() %}<option value="{{ key }}" {% if key == channel %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-  {% for field, question in [('scenario', 'Are you using a fictional client for this demonstration?'), ('eligible', 'Does the demo case say this client passes screening?')] %}
-  <fieldset><legend>{{ question }}</legend>
-    <label class="inline"><input type="radio" name="{{ field }}" value="yes" required> Yes</label>
-    <label class="inline"><input type="radio" name="{{ field }}" value="no" required> No</label>
+  <label>who is booking?
+    <select name="channel">
+      {% for key, label in channels.items() %}
+        <option value="{{ key }}" {% if key == channel %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <fieldset>
+    <legend>are you using a made-up client?</legend>
+    <label class="inline"><input type="radio" name="scenario" value="yes" required> yes</label>
+    <label class="inline"><input type="radio" name="scenario" value="no" required> no</label>
   </fieldset>
-  {% endfor %}
-  <button>Check screening</button>
+  <fieldset>
+    <legend>does the client pass in your demo case?</legend>
+    <label class="inline"><input type="radio" name="eligible" value="yes" required> yes</label>
+    <label class="inline"><input type="radio" name="eligible" value="no" required> no</label>
+  </fieldset>
+  <button>check screening</button>
 </form>
 {% endblock %}

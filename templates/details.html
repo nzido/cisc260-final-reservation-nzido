@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Client details{% endblock %}
 {% block body %}
-<p>Use fictional details. Everyone in the same demo household must use the same household ID, even at a different site.</p>
+<p>use made-up details. use the same household id at every site.</p>
 <form method="post" action="/details" autocomplete="off">
   <label>Full name <input name="full_name" value="{{ values.full_name }}" required></label>
   <label>Phone number <input type="tel" name="phone" value="{{ values.phone }}" required></label>

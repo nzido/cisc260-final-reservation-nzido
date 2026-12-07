@@ -19,14 +19,6 @@ CHANNELS = {
     "partner": "Scheduling partner",
     "staff": "Staff (phone line)",
 }
-DROP_OFF = {
-    "hartwick": (
-        "Hartwick campus",
-        "Bring your documents to GOL 221, Monday and Tuesday 2–4 p.m. "
-        "and Thursday 10 a.m.–4 p.m.",
-    ),
-    "mobile": ("Mobile partner", "Call 607-555-0142 ahead of time."),
-}
 
 
 @asynccontextmanager
@@ -122,8 +114,6 @@ def submit_details(
     zip_code: str = Form(""),
     household_id: str = Form(""),
 ):
-    if store.screening(vita_flow) is None:
-        raise FlowStopped("Pass the simulated screening first.")
     details = ClientDetails(
         full_name=full_name.strip(),
         phone=phone.strip(),
@@ -185,15 +175,9 @@ def confirmation(request: Request, token: str = Depends(require_details)):
 
 @app.get("/drop-off", dependencies=[Depends(require_details)])
 def drop_off(request: Request, location: str = ""):
-    if location and location not in DROP_OFF:
-        return page(
-            request,
-            "drop_off",
-            locations=DROP_OFF,
-            status=404,
-            error="Choose a listed location.",
-        )
-    return page(request, "drop_off", locations=DROP_OFF, selected=DROP_OFF.get(location))
+    if location not in ("", "hartwick", "mobile"):
+        return page(request, "drop_off", status=404, error="choose a listed location.")
+    return page(request, "drop_off", location=location)
 
 
 @app.get("/staff")
