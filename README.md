@@ -1,4 +1,12 @@
-clients who pass screening can book a vita appointment. they can also view document drop-off instructions without taking an appointment spot.
+# Individual requirement FR01 — Offer document drop-off
+
+After screening and entering their details, clients can choose “Drop off my documents.”
+
+- Hartwick campus accepts documents in GOL 221 on Monday and Tuesday from 2–4 p.m. and Thursday from 10 a.m.–4 p.m.
+- For a mobile site, the client sees the partner’s phone number and a reminder to call ahead.
+- VITA staff prepare the return and call when it is ready for pickup. Viewing drop-off instructions uses zero appointment spots.
+
+Nicholas Zido | [GitHub repository](https://github.com/nzido/cisc260-final-reservation-nzido)
 
 screening is simulated. use made-up client details and give everyone in the same household the same fictional id, like `hh-maple`.
 
